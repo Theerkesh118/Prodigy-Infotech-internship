@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #2980b9, #6dd5fa);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .weather-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+        }
+        input {
+            padding: 10px;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px;
+            width: 100%;
+            background: #2980b9;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1f6391;
+        }
+        .result {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="weather-box">
+    <h2>Weather App</h2>
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    const weatherData = {
+        chennai: { temp: 34, weather: "Sunny", humidity: 60 },
+        delhi: { temp: 30, weather: "Cloudy", humidity: 55 },
+        mumbai: { temp: 32, weather: "Humid", humidity: 70 },
+        bangalore: { temp: 26, weather: "Pleasant", humidity: 50 },
+        kolkata: { temp: 33, weather: "Hot", humidity: 65 }
+    };
+
+    function getWeather() {
+        const city = document.getElementById("city").value.toLowerCase();
+        const result = document.getElementById("result");
+
+        if (weatherData[city]) {
+            result.innerHTML = `
+                <h3>${city.toUpperCase()}</h3>
+                <p>Temperature: ${weatherData[city].temp} °C</p>
+                <p>Weather: ${weatherData[city].weather}</p>
+                <p>Humidity: ${weatherData[city].humidity}%</p>
+            `;
+        } else {
+            result.innerHTML = "<p>City not available in data</p>";
+        }
+    }
+</script>
+
+</body>
+</html>
